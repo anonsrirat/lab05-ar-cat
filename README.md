@@ -7,9 +7,9 @@ Template AR แบบส่องภาพ (Image tracking) ด้วย A-Frame
 | ไฟล์ | ใช้ทำอะไร |
 | --- | --- |
 | `index.html` | หน้าเว็บ AR **แก้ไฟล์นี้** (จุดที่แก้ได้มีเลข ①–⑦ กำกับ) |
-| `assets/cat.glb` | โมเดลแมว Low-poly ตัวอย่าง มีคลิป `idle` (วนได้) และ `jump` (เล่นครั้งเดียว) |
-| `assets/cat-card.png` | ภาพการ์ดเป้าหมาย (Target image) ต้นฉบับ |
-| `assets/cat-card.mind` | ไฟล์จุดเด่นของการ์ดที่ MindAR ใช้จำภาพ (คอมไพล์จาก `cat-card.png` แล้ว) |
+| `assets/cat.glb` | โมเดลแมว Low-poly มีคลิป `idle` (วนได้) และ `jump` (เล่นครั้งเดียว) พร้อม `wave`, `eat`, `yawn`, `walk`, `tail_wag` |
+| `assets/marker_cat.png` | ภาพการ์ดเป้าหมาย (Target image) ต้นฉบับ |
+| `assets/marker_cute.mind` | ไฟล์จุดเด่นของการ์ดที่ MindAR ใช้จำภาพ (คอมไพล์จาก `marker_cat.png` แล้ว) |
 | `assets/meow.mp3` | เสียงแมวร้อง |
 | `cat-card-A4.pdf` | การ์ดสำหรับพิมพ์ขนาดกว้าง 15 ซม. (พิมพ์ 100% กระดาษด้าน) |
 
@@ -18,7 +18,7 @@ Template AR แบบส่องภาพ (Image tracking) ด้วย A-Frame
 1. กด **Use this template → Create a new repository** ตั้งชื่อ `ar-cat` เลือก **Public**
 2. **Settings → Pages** เลือก Branch **main** และ **/ (root)** แล้วกด **Save**
 3. รอ 1–2 นาที เปิด `https://<ชื่อผู้ใช้>.github.io/ar-cat/` บนมือถือ กด **อนุญาต** กล้อง
-4. ส่องการ์ดที่พิมพ์ไว้ หรือเปิด `assets/cat-card.png` เต็มจอบนคอมพิวเตอร์แล้วส่องจอ
+4. ส่องการ์ดที่พิมพ์ไว้ หรือเปิด `assets/marker_cat.png` เต็มจอบนคอมพิวเตอร์แล้วส่องจอ
 5. แตะที่แมว ต้องเห็นแมวกระโดด ได้ยินเสียง (ถ้าไม่ได้ปิดเสียงเครื่อง) และเห็นคำบรรยาย
 
 > **ต้องเป็น https:// เสมอ** เบราว์เซอร์ไม่ยอมเปิดกล้องบนเว็บที่ไม่ปลอดภัย GitHub Pages เป็น https ให้อยู่แล้ว ถ้าเปิดไฟล์ตรงจากเครื่อง (file://) กล้องจะไม่ทำงาน
