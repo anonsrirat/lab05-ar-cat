@@ -32,6 +32,7 @@
         this.el.addEventListener('click', () => this.act());
       },
       act: function () {
+        if (this.el.id === 'cat' && !window.LAB.tryPlay()) return;
         const d = this.data, model = this.model;
         this.count++;
         window.LAB.tapped(this.count);
@@ -67,7 +68,7 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600&display=swap" rel="stylesheet">
   <style>
-    html, body { margin: 0; height: 100%; overflow: hidden; 
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #000;
                  font-family: 'Kanit', system-ui, sans-serif; }
     #hud { position: fixed; top: 10px; left: 10px; right: 10px; z-index: 10;
            background: rgba(42,27,92,.85); color: #fff; border-radius: 12px;
@@ -81,6 +82,12 @@
     .bar button { border: 0; border-radius: 999px; padding: 10px 14px; font-size: 15px; font-family: inherit;
                   background: rgba(255,255,255,.9); color: #2A1B5C; }
     .bar button.on { background: #5A3EBD; color: #fff; }
+    #fullnessStatus {
+      background: #2a1b5c;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 12px;
+    }
     #debug { position: fixed; left: 10px; right: 10px; top: 92px; z-index: 10; display: none;
              background: rgba(255,255,255,.92); color: #2A1B5C; border-radius: 10px;
              padding: 8px 10px; font: 13px/1.5 ui-monospace, monospace; white-space: pre-wrap; }
@@ -143,6 +150,8 @@
   <div class="bar">
     <button id="btnSound" class="on">🔊 เสียง: เปิด</button>
     <button id="btnCC" class="on">💬 คำบรรยาย: เปิด</button>
+    <button id="btnFeed" type="button" disabled>ให้อาหาร</button>
+    <output id="fullnessStatus" aria-live="polite">ความอิ่ม 50 / 100</output>
   </div>
 
   <script>
@@ -152,8 +161,46 @@
     const DEBUG = new URLSearchParams(location.search).has('debug');
     let ccOn = true, ccTimer, taps = 0, found = false;
 
+    const feedButton = $('#btnFeed');
+    const fullnessStatus = $('#fullnessStatus');
+    let fullness = 50;
+
+    function renderFullness(message = '') {
+      const value = `ความอิ่ม ${fullness} / 100`;
+      fullnessStatus.textContent = message ? `${value} · ${message}` : value;
+    }
+
+    feedButton.addEventListener('click', () => {
+      if (!found) return;
+
+      if (fullness === 100) {
+        renderFullness('แมวอิ่มแล้ว');
+        return;
+      }
+
+      // TODO 1: เพิ่มความอิ่ม 20 โดยให้ผลลัพธ์ไม่เกิน 100
+      fullness = Math.min(fullness + 20, 100);
+
+      renderFullness('แมวได้อาหารแล้ว');
+    });
+
     window.LAB = {
       soundOn: true,
+      tryPlay() {
+        if (!found) return false;
+
+        // TODO 2: ถ้าความอิ่มต่ำกว่า 10 ให้เรียก renderFullness('แมวหิว ให้อาหารก่อนนะ') แล้ว return false
+        if (fullness < 10) {
+          renderFullness('แมวหิว ให้อาหารก่อนนะ');
+          return false;
+        }
+
+        // TODO 3: ลด fullness ลง 10 เมื่อเล่นได้
+        fullness -= 10;
+
+        renderFullness();
+        return true;
+      },
       tapped(n) { taps = n; if (found) hud.innerHTML = hud.dataset.found + ` · แตะแล้ว <b>${n}</b> ครั้ง`; },
       caption(text) {
         if (!ccOn) return;
@@ -179,9 +226,14 @@
     const scene = $('a-scene'), target = $('#target');
     scene.addEventListener('arReady', () => { hud.innerHTML = hud.dataset.scan; });
     scene.addEventListener('arError', () => { hud.innerHTML = '⚠️ เปิดกล้องไม่ได้ · ตรวจว่าอนุญาตกล้องแล้ว และไม่มีแอปอื่นใช้กล้องอยู่'; });
-    target.addEventListener('targetFound', () => { found = true; LAB.tapped(taps); });
+    target.addEventListener('targetFound', () => {
+      found = true;
+      feedButton.disabled = false;
+      LAB.tapped(taps);
+    });
     target.addEventListener('targetLost', () => {
       found = false; hud.innerHTML = hud.dataset.scan;
+      feedButton.disabled = true;
       document.querySelectorAll('audio').forEach(a => a.pause());
       cc.style.display = 'none';
     });
